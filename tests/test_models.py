@@ -10,6 +10,7 @@ import pytest
 from homeassistant_api import AsyncClient
 from homeassistant_api import Client
 from homeassistant_api import Domain
+from homeassistant_api.models.config_entries import ConfigEntry
 from homeassistant_api.models.config_entries import FlowResult
 from homeassistant_api.models.domains import BaseDomain
 from homeassistant_api.models.entity import BaseGroup
@@ -283,6 +284,34 @@ def test_parse_flow_progress_from_older_server() -> None:
     )
     assert flow.context.show_advanced_options is True
     assert flow.context.confirm_only is True
+
+
+def test_parse_config_entry_without_error_reason_translation_domain() -> None:
+    """Tests config entries from servers predating error_reason_translation_domain."""
+    entry = ConfigEntry.from_json(
+        {
+            "created_at": 0.0,
+            "entry_id": "01ABCDEF",
+            "domain": "demo",
+            "modified_at": 0.0,
+            "title": "Demo",
+            "source": "user",
+            "state": "loaded",
+            "supports_options": False,
+            "supports_remove_device": False,
+            "supports_unload": True,
+            "supports_reconfigure": False,
+            "supported_subentry_types": {},
+            "pref_disable_new_entities": False,
+            "pref_disable_polling": False,
+            "disabled_by": None,
+            "reason": None,
+            "error_reason_translation_key": None,
+            "error_reason_translation_placeholders": None,
+            "num_subentries": 0,
+        },
+    )
+    assert entry.error_reason_translation_domain is None
 
 
 def test_parse_entity_registry_entry_2026_11() -> None:
