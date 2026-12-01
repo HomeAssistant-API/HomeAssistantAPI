@@ -93,11 +93,11 @@ class EntityRegistryUpdateResult(BaseModel):
 class EntityRegistryUpdateParams(TypedDict):
     """Parameters used in ``config/entity_registry/update``."""
 
-    aliases: NotRequired[list[str]]
+    aliases: NotRequired[list[str | None]]
     area_id: NotRequired[str | None]
-    categories: NotRequired[dict[str, str]]
+    categories: NotRequired[dict[str, str | None]]
     device_class: NotRequired[str | None]
-    disabled_by: NotRequired[EntityHiddenBy | None]
+    disabled_by: NotRequired[EntityDisabledBy | None]
     entity_id: str
     hidden_by: NotRequired[EntityHiddenBy | None]
     icon: NotRequired[str | None]
@@ -106,4 +106,4 @@ class EntityRegistryUpdateParams(TypedDict):
     new_entity_id: NotRequired[str]
     # options and options_domain are inclusive, meaning only both or none of them have to be defined
     options_domain: NotRequired[str]
-    options: NotRequired[dict[str, Any]]
+    options: NotRequired[dict[str, Any] | None]
