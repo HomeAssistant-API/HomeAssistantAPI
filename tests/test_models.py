@@ -3,6 +3,7 @@
 import copy
 from datetime import UTC
 from datetime import datetime
+from typing import Any
 
 import pytest
 
@@ -11,9 +12,41 @@ from homeassistant_api import Client
 from homeassistant_api import Domain
 from homeassistant_api.models.domains import BaseDomain
 from homeassistant_api.models.entity import BaseGroup
+from homeassistant_api.models.entity_registry import EntityRegistryEntryExtended
+from homeassistant_api.models.entity_registry import EntityRegistryUpdateResult
+from homeassistant_api.models.entity_registry import NextNamePart
 from homeassistant_api.models.events import Event
 from homeassistant_api.models.history import History
 from homeassistant_api.models.states import State
+
+_EXTENDED_ENTRY_2026_11: dict[str, Any] = {
+    "area_id": None,
+    "categories": {},
+    "config_entry_id": "01ABCDEF",
+    "config_subentry_id": None,
+    "created_at": 1764000000.0,
+    "device_id": "0123456789abcdef",
+    "disabled_by": None,
+    "entity_category": None,
+    "entity_id": "sensor.sun_next_dawn",
+    "hidden_by": None,
+    "icon": None,
+    "id": "fedcba9876543210",
+    "labels": [],
+    "modified_at": 1764000000.0,
+    "name": None,
+    "next_name_part": "device",
+    "options": {},
+    "original_name": "Next dawn",
+    "platform": "sun",
+    "translation_key": "next_dawn",
+    "unique_id": "sun-next_dawn",
+    "aliases": [None, "Dawn"],
+    "capabilities": None,
+    "device_class": "timestamp",
+    "original_device_class": "timestamp",
+    "original_icon": None,
+}
 
 
 def test_entity_get_entity(cached_client: Client) -> None:
@@ -218,3 +251,19 @@ def test_domain_service_attribute_access(cached_client: Client) -> None:
     svc = notify.get_service("persistent_notification")
     assert svc is not None
     assert notify.persistent_notification == svc
+
+
+def test_parse_entity_registry_entry_2026_11() -> None:
+    entry = EntityRegistryEntryExtended.from_json(_EXTENDED_ENTRY_2026_11)
+    assert entry.has_entity_name is None
+    assert entry.next_name_part is NextNamePart.DEVICE
+    assert entry.aliases == [None, "Dawn"]
+
+
+def test_parse_entity_registry_update_result_2026_11() -> None:
+    result = EntityRegistryUpdateResult.from_json(
+        {"entity_entry": _EXTENDED_ENTRY_2026_11, "reload_delay": 30},
+    )
+    assert result.entity_entry.entity_id == "sensor.sun_next_dawn"
+    assert result.reload_delay == 30
+    assert result.require_restart is False
