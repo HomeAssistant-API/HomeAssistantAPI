@@ -10,6 +10,7 @@ import pytest
 from homeassistant_api import AsyncClient
 from homeassistant_api import Client
 from homeassistant_api import Domain
+from homeassistant_api.models.config_entries import FlowResult
 from homeassistant_api.models.domains import BaseDomain
 from homeassistant_api.models.entity import BaseGroup
 from homeassistant_api.models.entity_registry import EntityRegistryEntryExtended
@@ -251,6 +252,37 @@ def test_domain_service_attribute_access(cached_client: Client) -> None:
     svc = notify.get_service("persistent_notification")
     assert svc is not None
     assert notify.persistent_notification == svc
+
+
+def test_parse_flow_progress_without_discovery_key() -> None:
+    flow = FlowResult.from_json(
+        {
+            "flow_id": "0123456789abcdef",
+            "handler": "demo",
+            "step_id": "reauth_confirm",
+            "context": {"source": "reauth", "entry_id": "01ABCDEF"},
+        },
+    )
+    assert flow.context.source == "reauth"
+    assert flow.context.discovery_key is None
+
+
+def test_parse_flow_progress_from_older_server() -> None:
+    flow = FlowResult.from_json(
+        {
+            "flow_id": "0123456789abcdef",
+            "handler": "demo",
+            "step_id": "confirm",
+            "context": {
+                "source": "zeroconf",
+                "discovery_key": {"domain": "zeroconf", "key": "demo", "version": 1},
+                "show_advanced_options": True,
+                "confirm_only": True,
+            },
+        },
+    )
+    assert flow.context.show_advanced_options is True
+    assert flow.context.confirm_only is True
 
 
 def test_parse_entity_registry_entry_2026_11() -> None:
