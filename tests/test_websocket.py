@@ -5,6 +5,7 @@ from typing import Any
 
 import pytest
 from _pytest.monkeypatch import MonkeyPatch
+from pydantic import ValidationError
 
 from homeassistant_api.asyncwebsocket import AsyncWebsocketClient
 from homeassistant_api.errors import ReceivingError
@@ -405,3 +406,31 @@ async def test_async_listen_body_error_releases_subscription(
         await listen_and_fail()
     assert not client._inboxes
     assert not client._streaming_ids
+
+
+async def test_async_bad_event_keeps_subscription(monkeypatch: MonkeyPatch) -> None:
+    """A malformed event raises once; the subscription keeps receiving."""
+    client = make_async_client_with_replies(monkeypatch, {"subscribe_trigger": []})
+    msg_id = await client.send("subscribe_trigger")
+    client._dispatch({"id": msg_id, "type": "event", "event": "not an event"})
+    client._dispatch({**TEMPLATE_EVENT, "id": msg_id})
+    with pytest.raises(ValidationError):
+        await client.recv(msg_id)
+    event = await client.recv_event(msg_id)
+    assert event.id == msg_id
+    assert msg_id in client._inboxes
+
+
+async def test_async_failed_send_releases_request(monkeypatch: MonkeyPatch) -> None:
+    """If sending the payload fails, no state is kept for the request."""
+    client = make_async_client()
+
+    async def failing_send(data: dict[str, Any]) -> None:  # noqa: ARG001
+        msg = "socket gone"
+        raise ConnectionError(msg)
+
+    monkeypatch.setattr(client, "_async_send", failing_send)
+    with pytest.raises(ConnectionError, match="socket gone"):
+        await client.send("ping")
+    assert not client._inboxes
+    assert not client._ping_starts

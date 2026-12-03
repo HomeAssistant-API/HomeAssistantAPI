@@ -1,3 +1,4 @@
+import asyncio
 from datetime import datetime
 
 import pytest
@@ -158,3 +159,38 @@ async def test_async_listen_trigger(
                 trigger["trigger"]["now"],
             ).timestamp() == pytest.approx(future.timestamp(), abs=1)
             break
+
+
+async def test_async_concurrent_listeners_and_ping(
+    async_websocket_client: AsyncWebsocketClient,
+) -> None:
+    """
+    Two listeners and a ping share one connection (the PR #248 scenario).
+
+    Each listener gets only its own events, in order, and the ping completes
+    while both listeners are blocked waiting.
+    """
+    client = async_websocket_client
+    received: dict[str, list[int]] = {"concurrent_a": [], "concurrent_b": []}
+    ready = {event_type: asyncio.Event() for event_type in received}
+
+    async def listen(event_type: str) -> None:
+        async with client.listen_events(event_type) as events:
+            ready[event_type].set()
+            async for event in events:
+                assert isinstance(event, FiredEvent)
+                assert event.event_type == event_type
+                received[event_type].append(event.data["n"])
+                if len(received[event_type]) == 2:
+                    break
+
+    listeners = [asyncio.create_task(listen(t)) for t in received]
+    await asyncio.gather(*(e.wait() for e in ready.values()))
+
+    assert await asyncio.wait_for(client.ping_latency(), timeout=5) >= 0
+
+    for n in (1, 2):
+        for event_type in reversed(list(received)):
+            await client.fire_event(event_type, n=n)
+    await asyncio.wait_for(asyncio.gather(*listeners), timeout=5)
+    assert received == {"concurrent_a": [1, 2], "concurrent_b": [1, 2]}
