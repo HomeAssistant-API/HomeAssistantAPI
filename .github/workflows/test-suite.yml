@@ -33,8 +33,8 @@ jobs:
         run: uv run ruff format homeassistant_api
       - name: Run Ruff linting
         run: uv run ruff check homeassistant_api
-      - name: Run Zuban
-        run: uv run zuban check homeassistant_api
+      - name: Run ty
+        run: uv run ty check homeassistant_api
 
   code_functionality:
     name: "Code Functionality"

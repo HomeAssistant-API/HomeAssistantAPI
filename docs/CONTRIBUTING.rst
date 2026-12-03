@@ -136,7 +136,7 @@ Code Styling Guidelines
 In order to make sure that our code is easy to read, and navigate
 as well as to stop stupid mistakes like typos, undefined variables, etc,
 we enforce code standards.
-Using the tools, :code:`ruff`, :code:`zuban`, and :code:`pytest`, we make sure that our code quality is top notch and that changes work everywhere.
+Using the tools, :code:`ruff`, :code:`ty`, and :code:`pytest`, we make sure that our code quality is top notch and that changes work everywhere.
 You can run those tools manually yourself, but they also run automatically when you open a Pull Request on :resource:`GitHub <repo>`.
 
 

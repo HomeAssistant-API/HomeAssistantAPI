@@ -96,7 +96,12 @@ class BaseEntity(BaseModel):
 
     slug: str
     state: State
-    group: "BaseGroup" = Field(exclude=True, repr=False)
+
+    if TYPE_CHECKING:
+        # Subclasses declare the concrete ``group`` field. It is read-only here
+        # so they can narrow its type without an unsound mutable override.
+        @property
+        def group(self) -> BaseGroup: ...
 
     @property
     def entity_id(self) -> str:
