@@ -1,0 +1,146 @@
+{
+  "http_interactions": [],
+  "websocket_sessions": [
+    {
+      "uri": "ws://localhost:8123/api/websocket",
+      "protocol": null,
+      "frames": [
+        {
+          "direction": "recv",
+          "type": "text",
+          "payload": "{\"type\":\"auth_required\",\"ha_version\":\"2026.4.3\"}"
+        },
+        {
+          "direction": "send",
+          "type": "text",
+          "payload": "{\"access_token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJkMDE4YjQ4YzMyZTE0ODNhYjY2ZWQzOTZmYzg3ZDAyNiIsImlhdCI6MTY3ODU3NDUwMSwiZXhwIjoxOTkzOTM0NTAxfQ.fyhnfwpont4uE0gn46_Ut_pPmyn4QWv0MDaVAei2PPk\", \"type\": \"auth\"}"
+        },
+        {
+          "direction": "recv",
+          "type": "text",
+          "payload": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.4.3\"}"
+        },
+        {
+          "direction": "send",
+          "type": "text",
+          "payload": "{\"features\": {}, \"id\": 1, \"type\": \"supported_features\"}"
+        },
+        {
+          "direction": "recv",
+          "type": "text",
+          "payload": "{\"id\":1,\"type\":\"result\",\"success\":true,\"result\":null}"
+        },
+        {
+          "direction": "send",
+          "type": "text",
+          "payload": "{\"event_type\": \"concurrent_a\", \"id\": 2, \"type\": \"subscribe_events\"}"
+        },
+        {
+          "direction": "send",
+          "type": "text",
+          "payload": "{\"event_type\": \"concurrent_b\", \"id\": 3, \"type\": \"subscribe_events\"}"
+        },
+        {
+          "direction": "recv",
+          "type": "text",
+          "payload": "{\"id\":2,\"type\":\"result\",\"success\":true,\"result\":null}"
+        },
+        {
+          "direction": "recv",
+          "type": "text",
+          "payload": "{\"id\":3,\"type\":\"result\",\"success\":true,\"result\":null}"
+        },
+        {
+          "direction": "send",
+          "type": "text",
+          "payload": "{\"id\": 4, \"type\": \"ping\"}"
+        },
+        {
+          "direction": "recv",
+          "type": "text",
+          "payload": "{\"id\":4,\"type\":\"pong\"}"
+        },
+        {
+          "direction": "send",
+          "type": "text",
+          "payload": "{\"event_type\": \"concurrent_b\", \"event_data\": {\"n\": 1}, \"id\": 5, \"type\": \"fire_event\"}"
+        },
+        {
+          "direction": "recv",
+          "type": "text",
+          "payload": "{\"type\":\"event\",\"event\":{\"event_type\":\"concurrent_b\",\"data\":{\"n\":1},\"origin\":\"LOCAL\",\"time_fired\":\"2026-12-03T05:58:34.524053+00:00\",\"context\":{\"id\":\"01M8X7QC8WM269Z1J33V0HNN47\",\"parent_id\":null,\"user_id\":\"e85fc7b7b8924dc9b024ce90ad23799e\"}},\"id\":3}"
+        },
+        {
+          "direction": "recv",
+          "type": "text",
+          "payload": "{\"id\":5,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"01M8X7QC8WM269Z1J33V0HNN47\",\"parent_id\":null,\"user_id\":\"e85fc7b7b8924dc9b024ce90ad23799e\"}}}"
+        },
+        {
+          "direction": "send",
+          "type": "text",
+          "payload": "{\"event_type\": \"concurrent_a\", \"event_data\": {\"n\": 1}, \"id\": 6, \"type\": \"fire_event\"}"
+        },
+        {
+          "direction": "recv",
+          "type": "text",
+          "payload": "{\"type\":\"event\",\"event\":{\"event_type\":\"concurrent_a\",\"data\":{\"n\":1},\"origin\":\"LOCAL\",\"time_fired\":\"2026-12-03T05:58:34.525167+00:00\",\"context\":{\"id\":\"01M8X7QC8XMXMTB7Q7BJ6DATD3\",\"parent_id\":null,\"user_id\":\"e85fc7b7b8924dc9b024ce90ad23799e\"}},\"id\":2}"
+        },
+        {
+          "direction": "recv",
+          "type": "text",
+          "payload": "{\"id\":6,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"01M8X7QC8XMXMTB7Q7BJ6DATD3\",\"parent_id\":null,\"user_id\":\"e85fc7b7b8924dc9b024ce90ad23799e\"}}}"
+        },
+        {
+          "direction": "send",
+          "type": "text",
+          "payload": "{\"event_type\": \"concurrent_b\", \"event_data\": {\"n\": 2}, \"id\": 7, \"type\": \"fire_event\"}"
+        },
+        {
+          "direction": "recv",
+          "type": "text",
+          "payload": "{\"type\":\"event\",\"event\":{\"event_type\":\"concurrent_b\",\"data\":{\"n\":2},\"origin\":\"LOCAL\",\"time_fired\":\"2026-12-03T05:58:34.525523+00:00\",\"context\":{\"id\":\"01M8X7QC8XAKZP1800RGWQFB10\",\"parent_id\":null,\"user_id\":\"e85fc7b7b8924dc9b024ce90ad23799e\"}},\"id\":3}"
+        },
+        {
+          "direction": "send",
+          "type": "text",
+          "payload": "{\"subscription\": 3, \"id\": 8, \"type\": \"unsubscribe_events\"}"
+        },
+        {
+          "direction": "recv",
+          "type": "text",
+          "payload": "{\"id\":7,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"01M8X7QC8XAKZP1800RGWQFB10\",\"parent_id\":null,\"user_id\":\"e85fc7b7b8924dc9b024ce90ad23799e\"}}}"
+        },
+        {
+          "direction": "send",
+          "type": "text",
+          "payload": "{\"event_type\": \"concurrent_a\", \"event_data\": {\"n\": 2}, \"id\": 9, \"type\": \"fire_event\"}"
+        },
+        {
+          "direction": "recv",
+          "type": "text",
+          "payload": "{\"id\":8,\"type\":\"result\",\"success\":true,\"result\":null}"
+        },
+        {
+          "direction": "recv",
+          "type": "text",
+          "payload": "{\"type\":\"event\",\"event\":{\"event_type\":\"concurrent_a\",\"data\":{\"n\":2},\"origin\":\"LOCAL\",\"time_fired\":\"2026-12-03T05:58:34.526302+00:00\",\"context\":{\"id\":\"01M8X7QC8YKDTHVVHVCVAFSKKK\",\"parent_id\":null,\"user_id\":\"e85fc7b7b8924dc9b024ce90ad23799e\"}},\"id\":2}"
+        },
+        {
+          "direction": "send",
+          "type": "text",
+          "payload": "{\"subscription\": 2, \"id\": 10, \"type\": \"unsubscribe_events\"}"
+        },
+        {
+          "direction": "recv",
+          "type": "text",
+          "payload": "{\"id\":9,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"01M8X7QC8YKDTHVVHVCVAFSKKK\",\"parent_id\":null,\"user_id\":\"e85fc7b7b8924dc9b024ce90ad23799e\"}}}"
+        },
+        {
+          "direction": "recv",
+          "type": "text",
+          "payload": "{\"id\":10,\"type\":\"result\",\"success\":true,\"result\":null}"
+        }
+      ]
+    }
+  ]
+}

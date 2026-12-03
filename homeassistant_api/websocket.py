@@ -65,6 +65,18 @@ class WebsocketClient(BaseWebsocketClient):
     ) -> None:
         super().__init__(api_url, token, max_size=max_size)
         self._session = session if session is not None else Session()
+        self._result_responses: dict[int, ResultResponse | None] = {}
+        self._event_responses: dict[int, list[EventResponse]] = {}
+        self._ping_responses: dict[int, PingResponse] = {}
+
+    def _store_result(self, msg_id: int, response: ResultResponse) -> None:
+        self._result_responses[msg_id] = response
+
+    def _store_event(self, msg_id: int, response: EventResponse) -> None:
+        self._event_responses[msg_id].append(response)
+
+    def _store_pong(self, msg_id: int, end_ns: int) -> None:
+        self._ping_responses[msg_id].end = end_ns
 
     def __repr__(self) -> str:
         return f"{self.__class__.__name__}({self.api_url!r})"
