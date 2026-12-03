@@ -16,6 +16,7 @@ dependencies = [
     "niquests[ws]>=3",
     "pydantic>=2,<3",
     "simplejson>=3,<4",
+    "urllib3-future>=2.25.900",
 ]
 
 [project.urls]
@@ -42,7 +43,7 @@ dev = [
     "aiosqlite>=0.22",
     "prek>=0.3.8",
     "pre-commit>=4.5.1",
-    "nimax",
+    "nimax>=1.2",
     "ty>=1",
 ]
 
