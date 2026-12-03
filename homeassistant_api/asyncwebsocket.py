@@ -44,12 +44,26 @@ from homeassistant_api.utils import prepare_entity_id
 
 if TYPE_CHECKING:
     from collections.abc import AsyncGenerator
+    from collections.abc import Generator
     from datetime import datetime
     from types import TracebackType
 
     from urllib3.contrib.webextensions._async.protocol import AsyncExtensionFromHTTP
 
 logger = logging.getLogger(__name__)
+
+# What the reader task can hand to a waiting recv(): a response, or the error to raise.
+_Inbound = ResultResponse | EventResponse | PingResponse | BaseException
+
+# Commands whose id keeps receiving events after its result, until unsubscribed.
+_STREAMING_COMMANDS = frozenset(
+    {
+        "config_entries/subscribe",
+        "render_template",
+        "subscribe_events",
+        "subscribe_trigger",
+    },
+)
 
 
 class AsyncWebsocketClient(BaseWebsocketClient):
@@ -67,11 +81,20 @@ class AsyncWebsocketClient(BaseWebsocketClient):
     ) -> None:
         super().__init__(api_url, token, max_size=max_size)
         self._session = session if session is not None else AsyncSession()
-        self._new_message = asyncio.Condition()
+        # One inbox per pending request id. The reader task puts each response
+        # (or the error for it) in its owner's inbox, so a message only wakes
+        # the task waiting on that id.
+        self._inboxes: dict[int, asyncio.Queue[_Inbound]] = {}
+        self._streaming_ids: set[int] = set()
+        self._ping_starts: dict[int, int] = {}
         self._fatal_error: BaseException | None = None
-        self._id_errors: dict[int, BaseException] = {}
 
     async def __aenter__(self) -> Self:
+        # Start clean if this instance is re-entered after an earlier connection.
+        self._inboxes.clear()
+        self._streaming_ids.clear()
+        self._ping_starts.clear()
+        self._fatal_error = None
         await self._session.__aenter__()
         resp = await self._session.get(self.api_url)
         resp.raise_for_status()
@@ -96,6 +119,10 @@ class AsyncWebsocketClient(BaseWebsocketClient):
         self._reader_task.cancel()
         with contextlib.suppress(asyncio.CancelledError):
             await self._reader_task
+        if self._fatal_error is None:
+            # Nothing will be read any more: wake every pending recv() instead of
+            # leaving it waiting forever.
+            self._fail_all(ReceivingError("WebSocket client closed"))
         await self._ws.close()
         del self._ws
         await self._session.__aexit__(exc_type, exc_value, traceback)
@@ -113,29 +140,81 @@ class AsyncWebsocketClient(BaseWebsocketClient):
             except Exception as e:  # noqa: BLE001
                 # No message id is available yet, so there's no single owner to
                 # blame this on: the connection is dead for every pending recv().
-                async with self._new_message:
-                    self._fatal_error = e
-                    self._new_message.notify_all()
+                self._fail_all(e)
                 return
-            await self._dispatch(data)
+            self._dispatch(data)
+            if self._fatal_error is not None:
+                return  # a protocol error in that message: the connection is unusable
 
-    async def _dispatch(self, data: dict[str, Any]) -> None:
+    def _dispatch(self, data: dict[str, Any]) -> None:
         """Hand a received message to `handle_recv`, routing any failure to its owner."""
         try:
             self.handle_recv(data)
         except Exception as e:  # noqa: BLE001
             data_id = data.get("id")
-            async with self._new_message:
-                if isinstance(data_id, int):
-                    # The message carried its own id, so only the caller waiting
-                    # on that id needs to see the failure.
-                    self._id_errors[data_id] = e
-                else:
-                    self._fatal_error = e
-                self._new_message.notify_all()
+            if not isinstance(data_id, int):
+                self._fail_all(e)
+            elif (inbox := self._inboxes.get(data_id)) is not None:
+                # The message carried its own id, so only the caller waiting
+                # on that id needs to see the failure.
+                inbox.put_nowait(e)
+            else:
+                logger.warning(
+                    "Dropping error for unknown message id %s: %s",
+                    data_id,
+                    e,
+                )
+
+    def _fail_all(self, error: BaseException) -> None:
+        """Fail every pending recv(), and every later one, with a connection-level error."""
+        self._fatal_error = error
+        for inbox in self._inboxes.values():
+            inbox.put_nowait(error)
+
+    def _deliver(self, msg_id: int, item: _Inbound) -> None:
+        """Put a response in the inbox of the request it answers."""
+        inbox = self._inboxes.get(msg_id)
+        if inbox is None:
+            # e.g. an event still in flight when its subscription was cancelled
+            logger.debug("Dropping message for id %s with no pending request", msg_id)
             return
-        async with self._new_message:
-            self._new_message.notify_all()
+        inbox.put_nowait(item)
+
+    def _forget(self, msg_id: int) -> None:
+        """Release everything held for a request that will get no more responses."""
+        self._inboxes.pop(msg_id, None)
+        self._streaming_ids.discard(msg_id)
+        self._ping_starts.pop(msg_id, None)
+
+    @contextlib.contextmanager
+    def _released_on_error(self, subscription_id: int) -> Generator[None, None, None]:
+        """
+        Release a subscription's state if the ``listen_*`` body raises or is cancelled.
+
+        Unsubscribing is skipped then, since the connection may be the problem;
+        events still in flight for the id are dropped.
+        """
+        try:
+            yield
+        except BaseException:
+            self._forget(subscription_id)
+            raise
+
+    def _store_result(self, msg_id: int, response: ResultResponse) -> None:
+        self._deliver(msg_id, response)
+
+    def _store_event(self, msg_id: int, response: EventResponse) -> None:
+        self._deliver(msg_id, response)
+
+    def _store_pong(self, msg_id: int, end_ns: int) -> None:
+        start = self._ping_starts.pop(msg_id, None)
+        if start is None:
+            logger.debug("Dropping pong for unknown ping id %s", msg_id)
+            return
+        self._deliver(
+            msg_id,
+            PingResponse(start=start, end=end_ns, id=msg_id, type="pong"),
+        )
 
     async def _async_send(self, data: dict[str, Any]) -> None:
         """Send a message to the websocket server."""
@@ -172,49 +251,61 @@ class AsyncWebsocketClient(BaseWebsocketClient):
             data["id"] = self._request_id()
 
         data["type"] = msg_type
-        await self._async_send(data)
+        if "id" not in data:
+            await self._async_send(data)
+            return -1  # non-command messages don't have an id
 
-        if "id" in data:
-            if not isinstance(data["id"], int):
-                msg = f"Expected int for message id, got {type(data['id'])}"
-                raise TypeError(msg)
-            if data["type"] == "ping":
-                self._ping_responses[data["id"]] = PingResponse(
-                    start=time.perf_counter_ns(),
-                    id=data["id"],
-                    type="pong",
-                )
-            else:
-                self._event_responses[data["id"]] = []
-                self._result_responses[data["id"]] = None
-            return data["id"]
-        return -1  # non-command messages don't have an id
+        msg_id = data["id"]
+        if not isinstance(msg_id, int):
+            msg = f"Expected int for message id, got {type(msg_id)}"
+            raise TypeError(msg)
+        # Register before sending: the reader task can dispatch the reply
+        # before send_payload() returns.
+        self._inboxes[msg_id] = asyncio.Queue()
+        if msg_type in _STREAMING_COMMANDS:
+            self._streaming_ids.add(msg_id)
+        if msg_type == "ping":
+            self._ping_starts[msg_id] = time.perf_counter_ns()
+        try:
+            await self._async_send(data)
+        except BaseException:
+            self._forget(msg_id)
+            raise
+        return msg_id
 
     async def recv(
         self,
         msg_id: int,
     ) -> EventResponse | ResultResponse | PingResponse | None:
         """Receive a response to a message from the websocket server."""
-        async with self._new_message:
-            while True:
-                ## have we received a message with the id we're looking for?
-                if self._result_responses.get(msg_id) is not None:
-                    return self._result_responses.pop(msg_id)
-                if self._event_responses.get(msg_id, []):
-                    return self._event_responses[msg_id].pop(0)
-                if (
-                    self._ping_responses.get(msg_id) is not None
-                    and self._ping_responses[msg_id].end is not None
-                ):
-                    return self._ping_responses.pop(msg_id)
-                ## did our own request fail, or did the connection die outright?
-                if msg_id in self._id_errors:
-                    raise self._id_errors.pop(msg_id)
-                if self._fatal_error is not None:
-                    raise self._fatal_error
+        inbox = self._inboxes.get(msg_id)
+        if inbox is None:
+            if self._fatal_error is not None:
+                raise self._fatal_error
+            msg = f"No pending request with id {msg_id}"
+            raise ReceivingError(msg)
+        if inbox.empty() and self._fatal_error is not None:
+            raise self._fatal_error
 
-                ## if not, wait for the reader task to dispatch another message
-                await self._new_message.wait()
+        try:
+            item = await inbox.get()
+        except asyncio.CancelledError:
+            # e.g. a timeout around ping_latency(): nobody will read this reply.
+            # Subscriptions are released by unsubscribing instead.
+            if msg_id not in self._streaming_ids:
+                self._forget(msg_id)
+            raise
+        streaming = msg_id in self._streaming_ids
+        if isinstance(item, BaseException):
+            # A failed result ends the request; a bad event doesn't end a subscription.
+            if item is not self._fatal_error and (
+                not streaming or isinstance(item, ResponseError)
+            ):
+                self._forget(msg_id)
+            raise item
+        if not streaming and isinstance(item, ResultResponse | PingResponse):
+            self._forget(msg_id)  # single-shot request: nothing else will arrive
+        return item
 
     async def recv_result(self, msg_id: int) -> ResultResponse:
         """Receive a ResultResponse, raising TypeError if the response is not a ResultResponse."""
@@ -535,7 +626,8 @@ class AsyncWebsocketClient(BaseWebsocketClient):
                     print(event)
         """
         subscription = await self._async_subscribe_events(event_type)
-        yield self._async_wait_for(subscription)
+        with self._released_on_error(subscription):
+            yield self._async_wait_for(subscription)
         await self._async_unsubscribe(subscription)
 
     async def _async_subscribe_events(self, event_type: str | None) -> int:
@@ -585,11 +677,12 @@ class AsyncWebsocketClient(BaseWebsocketClient):
         Woohoo! We can now listen to triggers in Python code!
         """
         subscription = await self._async_subscribe_trigger(trigger, **trigger_fields)
-        yield (
-            fired_trigger.variables
-            async for fired_trigger in self._async_wait_for(subscription)
-            if isinstance(fired_trigger, FiredTrigger)
-        )
+        with self._released_on_error(subscription):
+            yield (
+                fired_trigger.variables
+                async for fired_trigger in self._async_wait_for(subscription)
+                if isinstance(fired_trigger, FiredTrigger)
+            )
         await self._async_unsubscribe(subscription)
 
     async def _async_subscribe_trigger(
@@ -638,7 +731,7 @@ class AsyncWebsocketClient(BaseWebsocketClient):
                 msg = "Expected None result for unsubscribe"
                 raise ValueError(msg)
         finally:
-            self._event_responses.pop(subcription_id, None)
+            self._forget(subcription_id)
 
     async def get_config_entries(self) -> tuple[ConfigEntry, ...]:
         """
@@ -805,7 +898,8 @@ class AsyncWebsocketClient(BaseWebsocketClient):
         subscription = (
             await self.recv_result(await self.send("config_entries/subscribe"))
         ).id
-        yield self._async_wait_for_config_entries(subscription)
+        with self._released_on_error(subscription):
+            yield self._async_wait_for_config_entries(subscription)
         await self._async_unsubscribe(subscription)
 
     async def _async_wait_for_config_entries(

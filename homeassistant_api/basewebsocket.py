@@ -8,7 +8,6 @@ from homeassistant_api.errors import ReceivingError
 from homeassistant_api.errors import ResponseError
 from homeassistant_api.models.websocket import ErrorResponse
 from homeassistant_api.models.websocket import EventResponse
-from homeassistant_api.models.websocket import PingResponse
 from homeassistant_api.models.websocket import ResultResponse
 
 logger = logging.getLogger(__name__)
@@ -21,9 +20,6 @@ class BaseWebsocketClient:
     token: str
     max_size: int
     _id_counter: int
-    _result_responses: dict[int, ResultResponse | None]
-    _event_responses: dict[int, list[EventResponse]]
-    _ping_responses: dict[int, PingResponse]
 
     def __init__(self, api_url: str, token: str, *, max_size: int = 2**24) -> None:
         parsed = urlparse.urlparse(api_url)
@@ -38,9 +34,6 @@ class BaseWebsocketClient:
         self.max_size = max_size
 
         self._id_counter = 0
-        self._result_responses = {}  # id -> response
-        self._event_responses = {}  # id -> [response, ...]
-        self._ping_responses = {}  # id -> (sent, received)
 
     def __repr__(self) -> str:
         return f"{self.__class__.__name__}({self.api_url!r})"
@@ -58,21 +51,34 @@ class BaseWebsocketClient:
         self.parse_response(data)
 
     def parse_response(self, data: dict[str, Any]) -> None:
+        """Parse a received message by type and hand it to the matching storage hook."""
         data_id = cast("int", data["id"])
         if data.get("type") == "pong":
             logger.info("Received pong message")
-            self._ping_responses[data_id].end = time.perf_counter_ns()
+            self._store_pong(data_id, time.perf_counter_ns())
         elif data.get("type") == "result":
             logger.info("Received result message")
             if data.get("success"):
-                self._result_responses[data_id] = ResultResponse.model_validate(data)
+                self._store_result(data_id, ResultResponse.model_validate(data))
             else:
                 error_resp = ErrorResponse.model_validate(data)
                 msg = f"[{error_resp.error.code}] {error_resp.error.message}"
                 raise ResponseError(msg)
         elif data.get("type") == "event":
             logger.info("Received event message %s", data["event"])
-            self._event_responses[data_id].append(EventResponse.model_validate(data))
+            self._store_event(data_id, EventResponse.model_validate(data))
         else:
             msg = f"Received unexpected message type: {data}"
             raise ReceivingError(msg)
+
+    def _store_result(self, msg_id: int, response: ResultResponse) -> None:
+        """Make a successful result available to whoever waits on ``msg_id``."""
+        raise NotImplementedError
+
+    def _store_event(self, msg_id: int, response: EventResponse) -> None:
+        """Make an event available to whoever waits on subscription ``msg_id``."""
+        raise NotImplementedError
+
+    def _store_pong(self, msg_id: int, end_ns: int) -> None:
+        """Complete the ping ``msg_id``, which the pong arrived for at ``end_ns``."""
+        raise NotImplementedError
