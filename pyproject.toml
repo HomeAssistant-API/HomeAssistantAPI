@@ -35,7 +35,6 @@ dev = [
     "types-docutils>=0.22",
     "types-simplejson>=3.20",
     "types-toml>=0.10",
-    "zuban>=0.7",
     "ruff>=0.15",
     "pytest-asyncio>=1",
     "pytest-cov>=7",
@@ -44,6 +43,7 @@ dev = [
     "prek>=0.3.8",
     "pre-commit>=4.5.1",
     "nimax",
+    "ty>=1",
 ]
 
 [tool.nimax]
@@ -109,10 +109,6 @@ ignore = [
 
 [tool.ruff.lint.isort]
 force-single-line = true
-
-[tool.zuban]
-exclude = ["^docs/"]
-untyped_function_return_mode = "inferred"
 
 [tool.hatch.build.targets.wheel]
 packages = ["homeassistant_api"]
