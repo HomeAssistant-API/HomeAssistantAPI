@@ -1,23 +1,46 @@
 {
-  "version": 1,
+  "version": 3,
   "minor_version": 1,
   "key": "http",
   "data": {
-    "trusted_proxies": [
-      "127.0.0.1"
-    ],
-    "use_x_forwarded_for": true,
-    "login_attempts_threshold": -1,
-    "server_host": [
-      "0.0.0.0",
-      "::"
-    ],
-    "ip_ban_enabled": true,
-    "use_x_frame_options": true,
-    "cors_allowed_origins": [
-      "https://cast.home-assistant.io"
-    ],
-    "server_port": 8123,
-    "ssl_profile": "modern"
+    "stable": {
+      "trusted_proxies": [
+        "127.0.0.1/32"
+      ],
+      "use_x_forwarded_for": true,
+      "login_attempts_threshold": -1,
+      "server_host": [
+        "0.0.0.0",
+        "::"
+      ],
+      "ip_ban_enabled": true,
+      "use_x_frame_options": true,
+      "cors_allowed_origins": [
+        "https://cast.home-assistant.io"
+      ],
+      "server_port": 8123,
+      "ssl_profile": "intermediate_v6",
+      "created_at": "2026-12-05T16:39:07.362245+00:00",
+      "error": null,
+      "error_message": null
+    },
+    "pending": {
+      "server_port": 8123,
+      "trusted_proxies": [
+        "127.0.0.1/32"
+      ],
+      "use_x_forwarded_for": true,
+      "cors_allowed_origins": [
+        "https://cast.home-assistant.io"
+      ],
+      "login_attempts_threshold": -1,
+      "ip_ban_enabled": true,
+      "ssl_profile": "intermediate_v6",
+      "use_x_frame_options": true,
+      "created_at": "2026-12-05T16:39:07.369872+00:00",
+      "error": null,
+      "error_message": null
+    },
+    "yaml_migration_done": true
   }
 }
