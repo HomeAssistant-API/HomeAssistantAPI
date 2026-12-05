@@ -3,17 +3,52 @@
 import copy
 from datetime import UTC
 from datetime import datetime
+from typing import Any
 
 import pytest
 
 from homeassistant_api import AsyncClient
 from homeassistant_api import Client
 from homeassistant_api import Domain
+from homeassistant_api.models.config_entries import ConfigEntry
+from homeassistant_api.models.config_entries import FlowResult
 from homeassistant_api.models.domains import BaseDomain
 from homeassistant_api.models.entity import BaseGroup
+from homeassistant_api.models.entity_registry import EntityRegistryEntryExtended
+from homeassistant_api.models.entity_registry import EntityRegistryUpdateResult
+from homeassistant_api.models.entity_registry import NextNamePart
 from homeassistant_api.models.events import Event
 from homeassistant_api.models.history import History
 from homeassistant_api.models.states import State
+
+_EXTENDED_ENTRY_2026_11: dict[str, Any] = {
+    "area_id": None,
+    "categories": {},
+    "config_entry_id": "01ABCDEF",
+    "config_subentry_id": None,
+    "created_at": 1764000000.0,
+    "device_id": "0123456789abcdef",
+    "disabled_by": None,
+    "entity_category": None,
+    "entity_id": "sensor.sun_next_dawn",
+    "hidden_by": None,
+    "icon": None,
+    "id": "fedcba9876543210",
+    "labels": [],
+    "modified_at": 1764000000.0,
+    "name": None,
+    "next_name_part": "device",
+    "options": {},
+    "original_name": "Next dawn",
+    "platform": "sun",
+    "translation_key": "next_dawn",
+    "unique_id": "sun-next_dawn",
+    "aliases": [None, "Dawn"],
+    "capabilities": None,
+    "device_class": "timestamp",
+    "original_device_class": "timestamp",
+    "original_icon": None,
+}
 
 
 def test_entity_get_entity(cached_client: Client) -> None:
@@ -218,3 +253,78 @@ def test_domain_service_attribute_access(cached_client: Client) -> None:
     svc = notify.get_service("persistent_notification")
     assert svc is not None
     assert notify.persistent_notification == svc
+
+
+def test_parse_flow_progress_without_discovery_key() -> None:
+    flow = FlowResult.from_json(
+        {
+            "flow_id": "0123456789abcdef",
+            "handler": "demo",
+            "step_id": "reauth_confirm",
+            "context": {"source": "reauth", "entry_id": "01ABCDEF"},
+        },
+    )
+    assert flow.context.source == "reauth"
+    assert flow.context.discovery_key is None
+
+
+def test_parse_flow_progress_from_older_server() -> None:
+    flow = FlowResult.from_json(
+        {
+            "flow_id": "0123456789abcdef",
+            "handler": "demo",
+            "step_id": "confirm",
+            "context": {
+                "source": "zeroconf",
+                "discovery_key": {"domain": "zeroconf", "key": "demo", "version": 1},
+                "show_advanced_options": True,
+                "confirm_only": True,
+            },
+        },
+    )
+    assert flow.context.show_advanced_options is True
+    assert flow.context.confirm_only is True
+
+
+def test_parse_config_entry_without_error_reason_translation_domain() -> None:
+    """Tests config entries from servers predating error_reason_translation_domain."""
+    entry = ConfigEntry.from_json(
+        {
+            "created_at": 0.0,
+            "entry_id": "01ABCDEF",
+            "domain": "demo",
+            "modified_at": 0.0,
+            "title": "Demo",
+            "source": "user",
+            "state": "loaded",
+            "supports_options": False,
+            "supports_remove_device": False,
+            "supports_unload": True,
+            "supports_reconfigure": False,
+            "supported_subentry_types": {},
+            "pref_disable_new_entities": False,
+            "pref_disable_polling": False,
+            "disabled_by": None,
+            "reason": None,
+            "error_reason_translation_key": None,
+            "error_reason_translation_placeholders": None,
+            "num_subentries": 0,
+        },
+    )
+    assert entry.error_reason_translation_domain is None
+
+
+def test_parse_entity_registry_entry_2026_11() -> None:
+    entry = EntityRegistryEntryExtended.from_json(_EXTENDED_ENTRY_2026_11)
+    assert entry.has_entity_name is None
+    assert entry.next_name_part is NextNamePart.DEVICE
+    assert entry.aliases == [None, "Dawn"]
+
+
+def test_parse_entity_registry_update_result_2026_11() -> None:
+    result = EntityRegistryUpdateResult.from_json(
+        {"entity_entry": _EXTENDED_ENTRY_2026_11, "reload_delay": 30},
+    )
+    assert result.entity_entry.entity_id == "sensor.sun_next_dawn"
+    assert result.reload_delay == 30
+    assert result.require_restart is False

@@ -116,23 +116,6 @@
         "version": "2023.3.3"
       },
       {
-        "id": "701b4cc2befd4b72ac99a06d7b38181e",
-        "user_id": "e85fc7b7b8924dc9b024ce90ad23799e",
-        "client_id": "http://localhost:8123/",
-        "client_name": null,
-        "client_icon": null,
-        "token_type": "normal",
-        "created_at": "2024-12-20T22:49:28.919077+00:00",
-        "access_token_expiration": 1800.0,
-        "token": "783a5dd38b8e987a6dc7263605d2ae9629487fff7a48884e4b83f39983064a49e89474b7ba0d47ec78b76af8c7ab0e5a0ecce3c0d6ec751af62355a8a3611b72",
-        "jwt_key": "dab8d894766cbdc856cc2475b7f3fd4cb7c1279fbb499a6c1709d5f4264d11842882a28cb3b67259cc983ff7b156781063835d81d76f0356ad0d477d1b09404d",
-        "last_used_at": "2024-12-20T22:49:28.919136+00:00",
-        "last_used_ip": "172.18.0.1",
-        "expire_at": 1742510968.919136,
-        "credential_id": "711894da0c83415095b3a6314ff20d86",
-        "version": "2024.12.3"
-      },
-      {
         "id": "cabbfc0d5e024c2f90b998ffdbea7e61",
         "user_id": "6ebcf011775a47c1bc279a1777a1e5a7",
         "client_id": null,

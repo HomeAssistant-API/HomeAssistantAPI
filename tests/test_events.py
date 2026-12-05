@@ -74,9 +74,14 @@ def test_listen_config_entries(websocket_client: WebsocketClient) -> None:
             if i == 1:
                 assert flow[0].type == ConfigEntryChange.UPDATED
                 assert flow[0].entry.disabled_by == ConfigEntryDisabler.USER
-                assert flow[0].entry.state == ConfigEntryState.UNLOAD_IN_PROGRESS
+                assert flow[0].entry.state == ConfigEntryState.LOADED
 
             if i == 2:
+                assert flow[0].type == ConfigEntryChange.UPDATED
+                assert flow[0].entry.disabled_by == ConfigEntryDisabler.USER
+                assert flow[0].entry.state == ConfigEntryState.UNLOAD_IN_PROGRESS
+
+            if i == 3:
                 assert flow[0].type == ConfigEntryChange.UPDATED
                 assert flow[0].entry.disabled_by == ConfigEntryDisabler.USER
                 assert flow[0].entry.state == ConfigEntryState.NOT_LOADED
@@ -84,12 +89,17 @@ def test_listen_config_entries(websocket_client: WebsocketClient) -> None:
                 # Restore original state
                 websocket_client.enable_config_entry(flow[0].entry.entry_id)
 
-            if i == 3:
+            if i == 4:
+                assert flow[0].type == ConfigEntryChange.UPDATED
+                assert flow[0].entry.disabled_by is None
+                assert flow[0].entry.state == ConfigEntryState.NOT_LOADED
+
+            if i == 5:
                 assert flow[0].type == ConfigEntryChange.UPDATED
                 assert flow[0].entry.disabled_by is None
                 assert flow[0].entry.state == ConfigEntryState.SETUP_IN_PROGRESS
 
-            if i == 4:
+            if i == 6:
                 assert flow[0].type == ConfigEntryChange.UPDATED
                 assert flow[0].entry.disabled_by is None
                 assert flow[0].entry.state == ConfigEntryState.LOADED
@@ -116,9 +126,14 @@ async def test_async_listen_config_entries(
             if i == 1:
                 assert flow[0].type == ConfigEntryChange.UPDATED
                 assert flow[0].entry.disabled_by == ConfigEntryDisabler.USER
-                assert flow[0].entry.state == ConfigEntryState.UNLOAD_IN_PROGRESS
+                assert flow[0].entry.state == ConfigEntryState.LOADED
 
             if i == 2:
+                assert flow[0].type == ConfigEntryChange.UPDATED
+                assert flow[0].entry.disabled_by == ConfigEntryDisabler.USER
+                assert flow[0].entry.state == ConfigEntryState.UNLOAD_IN_PROGRESS
+
+            if i == 3:
                 assert flow[0].type == ConfigEntryChange.UPDATED
                 assert flow[0].entry.disabled_by == ConfigEntryDisabler.USER
                 assert flow[0].entry.state == ConfigEntryState.NOT_LOADED
@@ -126,12 +141,17 @@ async def test_async_listen_config_entries(
                 # Restore original state
                 await async_websocket_client.enable_config_entry(flow[0].entry.entry_id)
 
-            if i == 3:
+            if i == 4:
+                assert flow[0].type == ConfigEntryChange.UPDATED
+                assert flow[0].entry.disabled_by is None
+                assert flow[0].entry.state == ConfigEntryState.NOT_LOADED
+
+            if i == 5:
                 assert flow[0].type == ConfigEntryChange.UPDATED
                 assert flow[0].entry.disabled_by is None
                 assert flow[0].entry.state == ConfigEntryState.SETUP_IN_PROGRESS
 
-            if i == 4:
+            if i == 6:
                 assert flow[0].type == ConfigEntryChange.UPDATED
                 assert flow[0].entry.disabled_by is None
                 assert flow[0].entry.state == ConfigEntryState.LOADED

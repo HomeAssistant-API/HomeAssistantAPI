@@ -44,6 +44,9 @@ async def test_async_get_config(async_cached_client: AsyncClient) -> None:
 
 def test_get_logbook_entries(cached_client: Client) -> None:
     """Tests the `GET /api/logbook/<timestamp>` endpoint."""
+    # The logbook skips an entity's initial state, so give it a second one
+    cached_client.set_state(State(state="above_horizon", entity_id="sun.red_sun"))
+    cached_client.set_state(State(state="below_horizon", entity_id="sun.red_sun"))
     for entry in cached_client.get_logbook_entries(
         filter_entities="sun.red_sun",
         start_timestamp=datetime(2020, 1, 1, tzinfo=UTC),
@@ -54,6 +57,13 @@ def test_get_logbook_entries(cached_client: Client) -> None:
 
 async def test_async_get_logbook_entries(async_cached_client: AsyncClient) -> None:
     """Tests the `GET /api/logbook/<timestamp>` endpoint."""
+    # The logbook skips an entity's initial state, so give it a second one
+    await async_cached_client.set_state(
+        State(state="above_horizon", entity_id="sun.red_sun"),
+    )
+    await async_cached_client.set_state(
+        State(state="below_horizon", entity_id="sun.red_sun"),
+    )
     async for entry in async_cached_client.get_logbook_entries(
         filter_entities="sun.red_sun",
         start_timestamp=datetime(2020, 1, 1, tzinfo=UTC),
@@ -414,7 +424,7 @@ def test_get_config_entries(websocket_client: WebsocketClient) -> None:
     """Tests the `"type": "config_entries/get"` websocket command."""
     # Check number of entries
     entries = websocket_client.get_config_entries()
-    assert len(entries) == 4
+    assert len(entries) == 6
 
     # Check that entries have expected values
     sun = entries[0]
@@ -444,7 +454,7 @@ async def test_async_get_config_entries(
 ) -> None:
     """Tests the `"type": "config_entries/get"` websocket command."""
     entries = await async_websocket_client.get_config_entries()
-    assert len(entries) == 4
+    assert len(entries) == 6
 
     sun = entries[0]
     assert sun.entry_id == "5f8426fa502435857743f302651753c9"

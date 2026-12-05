@@ -159,3 +159,5 @@ volumes/config/.HA_VERSION
 volumes/config/home-assistant*
 volumes/config/deps
 .code-graph/
+volumes/config/.ha_run.lock
+volumes/config/.storage/core.device_registry.*.migration_backup
