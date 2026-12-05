@@ -1,5 +1,4 @@
 {
-  "nimax_version": "1.0.0",
   "http_interactions": [
     {
       "request": {
@@ -30,13 +29,10 @@
             "SAMEORIGIN"
           ],
           "Content-Length": [
-            "34"
-          ],
-          "Content-Encoding": [
-            "deflate"
+            "26"
           ],
           "Date": [
-            "Tue, 21 Apr 2026 02:58:33 GMT"
+            "Sat, 05 Dec 2026 16:40:14 GMT"
           ]
         },
         "body": {
@@ -44,8 +40,7 @@
         },
         "protocol": null,
         "url": "http://localhost:8123/api/"
-      },
-      "recorded_at": "2026-04-21T02:58:33.150879+00:00"
+      }
     },
     {
       "request": {
@@ -76,19 +71,18 @@
             "SAMEORIGIN"
           ],
           "Content-Length": [
-            "638"
+            "641"
           ],
           "Date": [
-            "Tue, 21 Apr 2026 02:58:33 GMT"
+            "Sat, 05 Dec 2026 16:40:14 GMT"
           ]
         },
         "body": {
-          "string": "{\"entity_id\":\"sun.sun\",\"state\":\"below_horizon\",\"attributes\":{\"next_dawn\":\"2026-04-21T03:45:01.401629+00:00\",\"next_dusk\":\"2026-04-21T19:34:41.134215+00:00\",\"next_midnight\":\"2026-04-21T23:38:57+00:00\",\"next_noon\":\"2026-04-21T11:39:14+00:00\",\"next_rising\":\"2026-04-21T04:25:11.997956+00:00\",\"next_setting\":\"2026-04-21T18:54:15.247749+00:00\",\"elevation\":-12.86,\"azimuth\":50.1,\"rising\":true,\"friendly_name\":\"Sun\"},\"last_changed\":\"2026-04-21T02:58:32.431020+00:00\",\"last_reported\":\"2026-04-21T02:58:32.431020+00:00\",\"last_updated\":\"2026-04-21T02:58:32.431020+00:00\",\"context\":{\"id\":\"01KPPZK9BFJ26HRJ8Y6G5FCRFF\",\"parent_id\":null,\"user_id\":null}}"
+          "string": "{\"entity_id\":\"sun.sun\",\"state\":\"below_horizon\",\"attributes\":{\"next_dawn\":\"2026-12-06T06:45:51.276890+00:00\",\"next_dusk\":\"2026-12-06T16:16:47.462037+00:00\",\"next_midnight\":\"2026-12-05T23:31:28+00:00\",\"next_noon\":\"2026-12-06T11:31:15+00:00\",\"next_rising\":\"2026-12-06T07:28:40.652970+00:00\",\"next_setting\":\"2026-12-06T15:33:58.830867+00:00\",\"elevation\":-10.21,\"azimuth\":246.38,\"rising\":false,\"friendly_name\":\"Sun\"},\"last_changed\":\"2026-12-05T16:40:13.115825+00:00\",\"last_reported\":\"2026-12-05T16:40:13.115825+00:00\",\"last_updated\":\"2026-12-05T16:40:13.115825+00:00\",\"context\":{\"id\":\"01M93H7PHV9PSVSZ2CD7DQBR5M\",\"parent_id\":null,\"user_id\":null}}"
         },
         "protocol": null,
         "url": "http://localhost:8123/api/states/sun.sun"
-      },
-      "recorded_at": "2026-04-21T02:58:33.152908+00:00"
+      }
     },
     {
       "request": {
@@ -119,22 +113,21 @@
             "SAMEORIGIN"
           ],
           "Content-Length": [
-            "461"
+            "554"
           ],
           "Content-Encoding": [
             "deflate"
           ],
           "Date": [
-            "Tue, 21 Apr 2026 02:58:33 GMT"
+            "Sat, 05 Dec 2026 16:40:14 GMT"
           ]
         },
         "body": {
-          "string": "[[{\"entity_id\":\"sun.sun\",\"state\":\"below_horizon\",\"attributes\":{\"friendly_name\":\"Sun\"},\"last_changed\":\"2026-04-20T02:58:33.153640+00:00\",\"last_updated\":\"2026-04-20T02:58:33.153640+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"below_horizon\",\"attributes\":{\"friendly_name\":\"Sun\"},\"last_changed\":\"2026-04-21T01:51:31.247873+00:00\",\"last_updated\":\"2026-04-21T01:51:31.247873+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"\",\"attributes\":{},\"last_changed\":\"2026-04-21T01:51:53.903872+00:00\",\"last_updated\":\"2026-04-21T01:51:53.903872+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"below_horizon\",\"attributes\":{\"friendly_name\":\"Sun\"},\"last_changed\":\"2026-04-21T01:51:53.906573+00:00\",\"last_updated\":\"2026-04-21T01:51:53.906573+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"\",\"attributes\":{},\"last_changed\":\"2026-04-21T01:51:53.913278+00:00\",\"last_updated\":\"2026-04-21T01:51:53.913278+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"below_horizon\",\"attributes\":{\"friendly_name\":\"Sun\"},\"last_changed\":\"2026-04-21T01:51:53.915127+00:00\",\"last_updated\":\"2026-04-21T01:51:53.915127+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"\",\"attributes\":{},\"last_changed\":\"2026-04-21T01:51:55.084844+00:00\",\"last_updated\":\"2026-04-21T01:51:55.084844+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"below_horizon\",\"attributes\":{\"friendly_name\":\"Sun\"},\"last_changed\":\"2026-04-21T01:51:55.094790+00:00\",\"last_updated\":\"2026-04-21T01:51:55.094790+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"\",\"attributes\":{},\"last_changed\":\"2026-04-21T01:51:55.110192+00:00\",\"last_updated\":\"2026-04-21T01:51:55.110192+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"below_horizon\",\"attributes\":{\"friendly_name\":\"Sun\"},\"last_changed\":\"2026-04-21T01:51:55.112527+00:00\",\"last_updated\":\"2026-04-21T01:51:55.112527+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"\",\"attributes\":{},\"last_changed\":\"2026-04-21T02:48:31.001566+00:00\",\"last_updated\":\"2026-04-21T02:48:31.001566+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"below_horizon\",\"attributes\":{\"friendly_name\":\"Sun\"},\"last_changed\":\"2026-04-21T02:48:31.004039+00:00\",\"last_updated\":\"2026-04-21T02:48:31.004039+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"\",\"attributes\":{},\"last_changed\":\"2026-04-21T02:48:31.013509+00:00\",\"last_updated\":\"2026-04-21T02:48:31.013509+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"below_horizon\",\"attributes\":{\"friendly_name\":\"Sun\"},\"last_changed\":\"2026-04-21T02:48:31.016501+00:00\",\"last_updated\":\"2026-04-21T02:48:31.016501+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"\",\"attributes\":{},\"last_changed\":\"2026-04-21T02:55:04.542192+00:00\",\"last_updated\":\"2026-04-21T02:55:04.542192+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"below_horizon\",\"attributes\":{\"friendly_name\":\"Sun\"},\"last_changed\":\"2026-04-21T02:55:04.557678+00:00\",\"last_updated\":\"2026-04-21T02:55:04.557678+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"\",\"attributes\":{},\"last_changed\":\"2026-04-21T02:55:04.565397+00:00\",\"last_updated\":\"2026-04-21T02:55:04.565397+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"below_horizon\",\"attributes\":{\"friendly_name\":\"Sun\"},\"last_changed\":\"2026-04-21T02:55:04.568086+00:00\",\"last_updated\":\"2026-04-21T02:55:04.568086+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"\",\"attributes\":{},\"last_changed\":\"2026-04-21T02:55:06.194407+00:00\",\"last_updated\":\"2026-04-21T02:55:06.194407+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"below_horizon\",\"attributes\":{\"friendly_name\":\"Sun\"},\"last_changed\":\"2026-04-21T02:55:06.196543+00:00\",\"last_updated\":\"2026-04-21T02:55:06.196543+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"\",\"attributes\":{},\"last_changed\":\"2026-04-21T02:55:06.204598+00:00\",\"last_updated\":\"2026-04-21T02:55:06.204598+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"below_horizon\",\"attributes\":{\"friendly_name\":\"Sun\"},\"last_changed\":\"2026-04-21T02:55:06.207470+00:00\",\"last_updated\":\"2026-04-21T02:55:06.207470+00:00\"}]]"
+          "string": "[[{\"entity_id\":\"sun.sun\",\"state\":\"above_horizon\",\"attributes\":{\"friendly_name\":\"Sun\"},\"last_changed\":\"2026-12-04T16:40:14.345008+00:00\",\"last_updated\":\"2026-12-04T16:40:14.345008+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"below_horizon\",\"attributes\":{\"friendly_name\":\"Sun\"},\"last_changed\":\"2026-12-05T16:18:12.740335+00:00\",\"last_updated\":\"2026-12-05T16:18:12.740335+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"\",\"attributes\":{},\"last_changed\":\"2026-12-05T16:18:18.286238+00:00\",\"last_updated\":\"2026-12-05T16:18:18.286238+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"below_horizon\",\"attributes\":{\"friendly_name\":\"Sun\"},\"last_changed\":\"2026-12-05T16:18:18.291616+00:00\",\"last_updated\":\"2026-12-05T16:18:18.291616+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"\",\"attributes\":{},\"last_changed\":\"2026-12-05T16:18:18.306006+00:00\",\"last_updated\":\"2026-12-05T16:18:18.306006+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"below_horizon\",\"attributes\":{\"friendly_name\":\"Sun\"},\"last_changed\":\"2026-12-05T16:18:18.310497+00:00\",\"last_updated\":\"2026-12-05T16:18:18.310497+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"\",\"attributes\":{},\"last_changed\":\"2026-12-05T16:18:19.400746+00:00\",\"last_updated\":\"2026-12-05T16:18:19.400746+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"below_horizon\",\"attributes\":{\"friendly_name\":\"Sun\"},\"last_changed\":\"2026-12-05T16:18:19.403896+00:00\",\"last_updated\":\"2026-12-05T16:18:19.403896+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"\",\"attributes\":{},\"last_changed\":\"2026-12-05T16:18:19.419940+00:00\",\"last_updated\":\"2026-12-05T16:18:19.419940+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"below_horizon\",\"attributes\":{\"friendly_name\":\"Sun\"},\"last_changed\":\"2026-12-05T16:18:19.423104+00:00\",\"last_updated\":\"2026-12-05T16:18:19.423104+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"below_horizon\",\"attributes\":{\"friendly_name\":\"Sun\"},\"last_changed\":\"2026-12-05T16:28:03.590755+00:00\",\"last_updated\":\"2026-12-05T16:28:03.590755+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"\",\"attributes\":{},\"last_changed\":\"2026-12-05T16:29:51.151360+00:00\",\"last_updated\":\"2026-12-05T16:29:51.151360+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"below_horizon\",\"attributes\":{\"friendly_name\":\"Sun\"},\"last_changed\":\"2026-12-05T16:29:51.155214+00:00\",\"last_updated\":\"2026-12-05T16:29:51.155214+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"\",\"attributes\":{},\"last_changed\":\"2026-12-05T16:29:51.169734+00:00\",\"last_updated\":\"2026-12-05T16:29:51.169734+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"below_horizon\",\"attributes\":{\"friendly_name\":\"Sun\"},\"last_changed\":\"2026-12-05T16:29:51.173532+00:00\",\"last_updated\":\"2026-12-05T16:29:51.173532+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"\",\"attributes\":{},\"last_changed\":\"2026-12-05T16:29:52.468593+00:00\",\"last_updated\":\"2026-12-05T16:29:52.468593+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"below_horizon\",\"attributes\":{\"friendly_name\":\"Sun\"},\"last_changed\":\"2026-12-05T16:29:52.472883+00:00\",\"last_updated\":\"2026-12-05T16:29:52.472883+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"\",\"attributes\":{},\"last_changed\":\"2026-12-05T16:29:52.488899+00:00\",\"last_updated\":\"2026-12-05T16:29:52.488899+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"below_horizon\",\"attributes\":{\"friendly_name\":\"Sun\"},\"last_changed\":\"2026-12-05T16:29:52.492075+00:00\",\"last_updated\":\"2026-12-05T16:29:52.492075+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"below_horizon\",\"attributes\":{\"friendly_name\":\"Sun\"},\"last_changed\":\"2026-12-05T16:34:30.305588+00:00\",\"last_updated\":\"2026-12-05T16:34:30.305588+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"below_horizon\",\"attributes\":{\"friendly_name\":\"Sun\"},\"last_changed\":\"2026-12-05T16:37:19.742471+00:00\",\"last_updated\":\"2026-12-05T16:37:19.742471+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"below_horizon\",\"attributes\":{\"friendly_name\":\"Sun\"},\"last_changed\":\"2026-12-05T16:39:08.445122+00:00\",\"last_updated\":\"2026-12-05T16:39:08.445122+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"\",\"attributes\":{},\"last_changed\":\"2026-12-05T16:40:11.178375+00:00\",\"last_updated\":\"2026-12-05T16:40:11.178375+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"below_horizon\",\"attributes\":{\"friendly_name\":\"Sun\"},\"last_changed\":\"2026-12-05T16:40:11.189423+00:00\",\"last_updated\":\"2026-12-05T16:40:11.189423+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"\",\"attributes\":{},\"last_changed\":\"2026-12-05T16:40:11.215737+00:00\",\"last_updated\":\"2026-12-05T16:40:11.215737+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"below_horizon\",\"attributes\":{\"friendly_name\":\"Sun\"},\"last_changed\":\"2026-12-05T16:40:11.220086+00:00\",\"last_updated\":\"2026-12-05T16:40:11.220086+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"\",\"attributes\":{},\"last_changed\":\"2026-12-05T16:40:13.093153+00:00\",\"last_updated\":\"2026-12-05T16:40:13.093153+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"below_horizon\",\"attributes\":{\"friendly_name\":\"Sun\"},\"last_changed\":\"2026-12-05T16:40:13.096172+00:00\",\"last_updated\":\"2026-12-05T16:40:13.096172+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"\",\"attributes\":{},\"last_changed\":\"2026-12-05T16:40:13.112211+00:00\",\"last_updated\":\"2026-12-05T16:40:13.112211+00:00\"},{\"entity_id\":\"sun.sun\",\"state\":\"below_horizon\",\"attributes\":{\"friendly_name\":\"Sun\"},\"last_changed\":\"2026-12-05T16:40:13.115825+00:00\",\"last_updated\":\"2026-12-05T16:40:13.115825+00:00\"}]]"
         },
         "protocol": null,
         "url": "http://localhost:8123/api/history/period?filter_entity_id=sun.sun"
-      },
-      "recorded_at": "2026-04-21T02:58:33.155353+00:00"
+      }
     }
   ],
   "websocket_sessions": []

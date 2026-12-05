@@ -8,7 +8,7 @@
         {
           "direction": "recv",
           "type": "text",
-          "payload": "{\"type\":\"auth_required\",\"ha_version\":\"2026.4.3\"}"
+          "payload": "{\"type\":\"auth_required\",\"ha_version\":\"2026.11.3\"}"
         },
         {
           "direction": "send",
@@ -18,7 +18,7 @@
         {
           "direction": "recv",
           "type": "text",
-          "payload": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.4.3\"}"
+          "payload": "{\"type\":\"auth_ok\",\"ha_version\":\"2026.11.3\"}"
         },
         {
           "direction": "send",
@@ -68,12 +68,12 @@
         {
           "direction": "recv",
           "type": "text",
-          "payload": "{\"type\":\"event\",\"event\":{\"event_type\":\"concurrent_b\",\"data\":{\"n\":1},\"origin\":\"LOCAL\",\"time_fired\":\"2026-12-03T05:58:34.524053+00:00\",\"context\":{\"id\":\"01M8X7QC8WM269Z1J33V0HNN47\",\"parent_id\":null,\"user_id\":\"e85fc7b7b8924dc9b024ce90ad23799e\"}},\"id\":3}"
+          "payload": "{\"type\":\"event\",\"event\":{\"event_type\":\"concurrent_b\",\"data\":{\"n\":1},\"origin\":\"LOCAL\",\"time_fired\":\"2026-12-05T16:40:14.214370+00:00\",\"context\":{\"id\":\"01M93H7QM6NQTRDTX4C4Z01WVW\",\"parent_id\":null,\"user_id\":\"e85fc7b7b8924dc9b024ce90ad23799e\"}},\"id\":3}"
         },
         {
           "direction": "recv",
           "type": "text",
-          "payload": "{\"id\":5,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"01M8X7QC8WM269Z1J33V0HNN47\",\"parent_id\":null,\"user_id\":\"e85fc7b7b8924dc9b024ce90ad23799e\"}}}"
+          "payload": "{\"id\":5,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"01M93H7QM6NQTRDTX4C4Z01WVW\",\"parent_id\":null,\"user_id\":\"e85fc7b7b8924dc9b024ce90ad23799e\"}}}"
         },
         {
           "direction": "send",
@@ -83,12 +83,12 @@
         {
           "direction": "recv",
           "type": "text",
-          "payload": "{\"type\":\"event\",\"event\":{\"event_type\":\"concurrent_a\",\"data\":{\"n\":1},\"origin\":\"LOCAL\",\"time_fired\":\"2026-12-03T05:58:34.525167+00:00\",\"context\":{\"id\":\"01M8X7QC8XMXMTB7Q7BJ6DATD3\",\"parent_id\":null,\"user_id\":\"e85fc7b7b8924dc9b024ce90ad23799e\"}},\"id\":2}"
+          "payload": "{\"type\":\"event\",\"event\":{\"event_type\":\"concurrent_a\",\"data\":{\"n\":1},\"origin\":\"LOCAL\",\"time_fired\":\"2026-12-05T16:40:14.215979+00:00\",\"context\":{\"id\":\"01M93H7QM781H4B02XR918YXCK\",\"parent_id\":null,\"user_id\":\"e85fc7b7b8924dc9b024ce90ad23799e\"}},\"id\":2}"
         },
         {
           "direction": "recv",
           "type": "text",
-          "payload": "{\"id\":6,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"01M8X7QC8XMXMTB7Q7BJ6DATD3\",\"parent_id\":null,\"user_id\":\"e85fc7b7b8924dc9b024ce90ad23799e\"}}}"
+          "payload": "{\"id\":6,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"01M93H7QM781H4B02XR918YXCK\",\"parent_id\":null,\"user_id\":\"e85fc7b7b8924dc9b024ce90ad23799e\"}}}"
         },
         {
           "direction": "send",
@@ -98,17 +98,17 @@
         {
           "direction": "recv",
           "type": "text",
-          "payload": "{\"type\":\"event\",\"event\":{\"event_type\":\"concurrent_b\",\"data\":{\"n\":2},\"origin\":\"LOCAL\",\"time_fired\":\"2026-12-03T05:58:34.525523+00:00\",\"context\":{\"id\":\"01M8X7QC8XAKZP1800RGWQFB10\",\"parent_id\":null,\"user_id\":\"e85fc7b7b8924dc9b024ce90ad23799e\"}},\"id\":3}"
+          "payload": "{\"type\":\"event\",\"event\":{\"event_type\":\"concurrent_b\",\"data\":{\"n\":2},\"origin\":\"LOCAL\",\"time_fired\":\"2026-12-05T16:40:14.216952+00:00\",\"context\":{\"id\":\"01M93H7QM8BV6A39P9VZ3QQ1AG\",\"parent_id\":null,\"user_id\":\"e85fc7b7b8924dc9b024ce90ad23799e\"}},\"id\":3}"
+        },
+        {
+          "direction": "recv",
+          "type": "text",
+          "payload": "{\"id\":7,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"01M93H7QM8BV6A39P9VZ3QQ1AG\",\"parent_id\":null,\"user_id\":\"e85fc7b7b8924dc9b024ce90ad23799e\"}}}"
         },
         {
           "direction": "send",
           "type": "text",
           "payload": "{\"subscription\": 3, \"id\": 8, \"type\": \"unsubscribe_events\"}"
-        },
-        {
-          "direction": "recv",
-          "type": "text",
-          "payload": "{\"id\":7,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"01M8X7QC8XAKZP1800RGWQFB10\",\"parent_id\":null,\"user_id\":\"e85fc7b7b8924dc9b024ce90ad23799e\"}}}"
         },
         {
           "direction": "send",
@@ -123,17 +123,17 @@
         {
           "direction": "recv",
           "type": "text",
-          "payload": "{\"type\":\"event\",\"event\":{\"event_type\":\"concurrent_a\",\"data\":{\"n\":2},\"origin\":\"LOCAL\",\"time_fired\":\"2026-12-03T05:58:34.526302+00:00\",\"context\":{\"id\":\"01M8X7QC8YKDTHVVHVCVAFSKKK\",\"parent_id\":null,\"user_id\":\"e85fc7b7b8924dc9b024ce90ad23799e\"}},\"id\":2}"
+          "payload": "{\"type\":\"event\",\"event\":{\"event_type\":\"concurrent_a\",\"data\":{\"n\":2},\"origin\":\"LOCAL\",\"time_fired\":\"2026-12-05T16:40:14.218191+00:00\",\"context\":{\"id\":\"01M93H7QMA893CEEH0GY76D18W\",\"parent_id\":null,\"user_id\":\"e85fc7b7b8924dc9b024ce90ad23799e\"}},\"id\":2}"
+        },
+        {
+          "direction": "recv",
+          "type": "text",
+          "payload": "{\"id\":9,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"01M93H7QMA893CEEH0GY76D18W\",\"parent_id\":null,\"user_id\":\"e85fc7b7b8924dc9b024ce90ad23799e\"}}}"
         },
         {
           "direction": "send",
           "type": "text",
           "payload": "{\"subscription\": 2, \"id\": 10, \"type\": \"unsubscribe_events\"}"
-        },
-        {
-          "direction": "recv",
-          "type": "text",
-          "payload": "{\"id\":9,\"type\":\"result\",\"success\":true,\"result\":{\"context\":{\"id\":\"01M8X7QC8YKDTHVVHVCVAFSKKK\",\"parent_id\":null,\"user_id\":\"e85fc7b7b8924dc9b024ce90ad23799e\"}}}"
         },
         {
           "direction": "recv",

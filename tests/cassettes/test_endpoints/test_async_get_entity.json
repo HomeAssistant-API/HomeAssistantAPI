@@ -1,5 +1,4 @@
 {
-  "nimax_version": "1.0.0",
   "http_interactions": [
     {
       "request": {
@@ -30,13 +29,10 @@
             "SAMEORIGIN"
           ],
           "Content-Length": [
-            "34"
-          ],
-          "Content-Encoding": [
-            "deflate"
+            "26"
           ],
           "Date": [
-            "Tue, 21 Apr 2026 02:58:30 GMT"
+            "Sat, 05 Dec 2026 16:40:10 GMT"
           ]
         },
         "body": {
@@ -44,8 +40,7 @@
         },
         "protocol": null,
         "url": "http://localhost:8123/api/"
-      },
-      "recorded_at": "2026-04-21T02:58:30.410688+00:00"
+      }
     },
     {
       "request": {
@@ -76,19 +71,18 @@
             "SAMEORIGIN"
           ],
           "Content-Length": [
-            "639"
+            "641"
           ],
           "Date": [
-            "Tue, 21 Apr 2026 02:58:30 GMT"
+            "Sat, 05 Dec 2026 16:40:10 GMT"
           ]
         },
         "body": {
-          "string": "{\"entity_id\":\"sun.sun\",\"state\":\"below_horizon\",\"attributes\":{\"next_dawn\":\"2026-04-21T03:45:01.401629+00:00\",\"next_dusk\":\"2026-04-21T19:34:41.134215+00:00\",\"next_midnight\":\"2026-04-21T23:38:57+00:00\",\"next_noon\":\"2026-04-21T11:39:14+00:00\",\"next_rising\":\"2026-04-21T04:25:11.997956+00:00\",\"next_setting\":\"2026-04-21T18:54:15.247749+00:00\",\"elevation\":-13.02,\"azimuth\":49.81,\"rising\":true,\"friendly_name\":\"Sun\"},\"last_changed\":\"2026-04-21T02:55:06.207470+00:00\",\"last_reported\":\"2026-04-21T02:58:21.247287+00:00\",\"last_updated\":\"2026-04-21T02:57:12.977047+00:00\",\"context\":{\"id\":\"01KPPZGVRHTX3QD40M1KRA1Q8E\",\"parent_id\":null,\"user_id\":null}}"
+          "string": "{\"entity_id\":\"sun.sun\",\"state\":\"below_horizon\",\"attributes\":{\"next_dawn\":\"2026-12-06T06:45:51.276890+00:00\",\"next_dusk\":\"2026-12-06T16:16:47.462037+00:00\",\"next_midnight\":\"2026-12-05T23:31:28+00:00\",\"next_noon\":\"2026-12-06T11:31:15+00:00\",\"next_rising\":\"2026-12-06T07:28:40.652970+00:00\",\"next_setting\":\"2026-12-06T15:33:58.830867+00:00\",\"elevation\":-10.06,\"azimuth\":246.18,\"rising\":false,\"friendly_name\":\"Sun\"},\"last_changed\":\"2026-12-05T16:39:08.445122+00:00\",\"last_reported\":\"2026-12-05T16:40:08.457982+00:00\",\"last_updated\":\"2026-12-05T16:39:08.445122+00:00\",\"context\":{\"id\":\"01M93H5QCXZKEGSH13ZKKGGTGA\",\"parent_id\":null,\"user_id\":null}}"
         },
         "protocol": null,
         "url": "http://localhost:8123/api/states/sun.sun"
-      },
-      "recorded_at": "2026-04-21T02:58:30.412140+00:00"
+      }
     }
   ],
   "websocket_sessions": []
