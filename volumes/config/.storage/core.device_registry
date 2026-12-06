@@ -1,12 +1,14 @@
 {
-  "version": 1,
-  "minor_version": 8,
+  "version": 3,
+  "minor_version": 4,
   "key": "core.device_registry",
   "data": {
     "devices": [
-      {"area_id":null,"config_entries":["5f8426fa502435857743f302651753c9"],"configuration_url":null,"connections":[],"created_at":"2024-12-17T01:58:48.779854+00:00","disabled_by":null,"entry_type":"service","hw_version":null,"id":"b3d3fadee11d077d99d948c173631abc","identifiers":[["sun","5f8426fa502435857743f302651753c9"]],"labels":[],"manufacturer":null,"model":null,"model_id":null,"modified_at":"2024-12-17T01:58:48.779886+00:00","name_by_user":null,"name":"Sun","primary_config_entry":"5f8426fa502435857743f302651753c9","serial_number":null,"sw_version":null,"via_device_id":null},
-      {"area_id":null,"config_entries":["01JFJGH76SD417XC4YJTG8QJWB"],"configuration_url":"https://www.met.no/en","connections":[],"created_at":"2024-12-20T17:06:07.780759+00:00","disabled_by":null,"entry_type":"service","hw_version":null,"id":"6586dbdeb10a88ae4603b47e600c6124","identifiers":[["met","01JFJGH76SD417XC4YJTG8QJWB"]],"labels":[],"manufacturer":"Met.no","model":"Forecast","model_id":null,"modified_at":"2024-12-20T17:06:07.780798+00:00","name_by_user":null,"name":"Forecast","primary_config_entry":"01JFJGH76SD417XC4YJTG8QJWB","serial_number":null,"sw_version":null,"via_device_id":null}
+      {"area_id":null,"config_entry_id":"5f8426fa502435857743f302651753c9","config_subentry_id":null,"configuration_url":null,"connections":[],"created_at":"2024-12-17T01:58:48.779854+00:00","disabled_by":null,"entry_type":"service","hw_version":null,"id":"b3d3fadee11d077d99d948c173631abc","identifiers":[["sun","5f8426fa502435857743f302651753c9"]],"labels":[],"composite_device_id":null,"composite_primary_config_entry":null,"split_at":null,"manufacturer":null,"model":null,"model_id":null,"modified_at":"2026-12-05T16:40:13.114768+00:00","name_by_user":null,"name":"Sun","has_composite_identifiers":false,"primary_config_entry":"5f8426fa502435857743f302651753c9","serial_number":null,"sw_version":null,"via_device_id":null},
+      {"area_id":null,"config_entry_id":"01JFJGH76SD417XC4YJTG8QJWB","config_subentry_id":null,"configuration_url":"https://www.met.no/en","connections":[],"created_at":"2024-12-20T17:06:07.780759+00:00","disabled_by":null,"entry_type":"service","hw_version":null,"id":"6586dbdeb10a88ae4603b47e600c6124","identifiers":[["met","01JFJGH76SD417XC4YJTG8QJWB"]],"labels":[],"composite_device_id":null,"composite_primary_config_entry":null,"split_at":null,"manufacturer":"Met.no","model":"Forecast","model_id":null,"modified_at":"2026-12-05T16:39:08.923993+00:00","name_by_user":null,"name":"Home","has_composite_identifiers":false,"primary_config_entry":"01JFJGH76SD417XC4YJTG8QJWB","serial_number":null,"sw_version":null,"via_device_id":null},
+      {"area_id":null,"config_entry_id":"01M93H5QX9TNBM3YD1QG44K8V3","config_subentry_id":null,"configuration_url":"homeassistant://config/backup","connections":[],"created_at":"2026-12-05T16:39:08.974083+00:00","disabled_by":null,"entry_type":"service","hw_version":null,"id":"646f5493de61c38371e61bfa9919daaa","identifiers":[["backup","backup_manager"]],"labels":[],"composite_device_id":null,"composite_primary_config_entry":null,"split_at":null,"manufacturer":"Home Assistant","model":"Home Assistant Backup","model_id":null,"modified_at":"2026-12-05T16:39:08.974147+00:00","name_by_user":null,"name":"Backup","has_composite_identifiers":false,"primary_config_entry":"01M93H5QX9TNBM3YD1QG44K8V3","serial_number":null,"sw_version":"2026.11.3","via_device_id":null}
     ],
+    "child_devices": [],
     "deleted_devices": []
   }
 }

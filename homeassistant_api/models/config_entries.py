@@ -30,6 +30,7 @@ class DiscoveryKey(BaseModel):
 class FlowContext(BaseModel):
     """Base flow context"""
 
+    # No longer sent since Home Assistant 2026.11, only populated by older servers.
     show_advanced_options: bool | None = None
     source: str
 
@@ -39,8 +40,10 @@ class ConfigFlowContext(FlowContext):
 
     alternative_domain: str | None = None
     configuration_url: str | None = None
+    # No longer sent since Home Assistant 2026.11, only populated by older servers.
     confirm_only: bool | None = None
-    discovery_key: DiscoveryKey
+    discovery_key: DiscoveryKey | None = None
+    dismiss_protected: bool | None = None
     entry_id: str | None = None
     title_placeholders: dict[str, str] | None = None
     unique_id: str | None = None
@@ -66,6 +69,7 @@ class FlowResult(BaseModel):
     reason: str | None = None
     required: bool | None = None
     result: Any | None = None
+    sort: bool | None = None
     step_id: str | None = None
     title: str | None = None
     translation_domain: str | None = None
@@ -130,6 +134,7 @@ class ConfigEntry(BaseModel):
     pref_disable_polling: bool
     disabled_by: ConfigEntryDisabler | None
     reason: str | None
+    error_reason_translation_domain: str | None = None
     error_reason_translation_key: str | None
     error_reason_translation_placeholders: dict[str, Any] | None
     num_subentries: int

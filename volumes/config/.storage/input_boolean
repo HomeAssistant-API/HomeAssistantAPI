@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "input_boolean",
+  "data": {
+    "items": [
+      {
+        "id": "smoke_registry_remove_test",
+        "name": "smoke_registry_remove_test"
+      },
+      {
+        "id": "smoke_registry_remove_test_async",
+        "name": "smoke_registry_remove_test_async"
+      }
+    ]
+  }
+}

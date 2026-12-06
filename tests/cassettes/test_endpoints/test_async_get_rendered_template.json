@@ -1,5 +1,4 @@
 {
-  "nimax_version": "1.0.0",
   "http_interactions": [
     {
       "request": {
@@ -30,13 +29,10 @@
             "SAMEORIGIN"
           ],
           "Content-Length": [
-            "34"
-          ],
-          "Content-Encoding": [
-            "deflate"
+            "26"
           ],
           "Date": [
-            "Tue, 21 Apr 2026 02:58:30 GMT"
+            "Sat, 05 Dec 2026 16:40:10 GMT"
           ]
         },
         "body": {
@@ -44,8 +40,7 @@
         },
         "protocol": null,
         "url": "http://localhost:8123/api/"
-      },
-      "recorded_at": "2026-04-21T02:58:30.437459+00:00"
+      }
     },
     {
       "request": {
@@ -79,7 +74,7 @@
             "29"
           ],
           "Date": [
-            "Tue, 21 Apr 2026 02:58:30 GMT"
+            "Sat, 05 Dec 2026 16:40:10 GMT"
           ]
         },
         "body": {
@@ -87,8 +82,7 @@
         },
         "protocol": null,
         "url": "http://localhost:8123/api/template"
-      },
-      "recorded_at": "2026-04-21T02:58:30.438560+00:00"
+      }
     }
   ],
   "websocket_sessions": []

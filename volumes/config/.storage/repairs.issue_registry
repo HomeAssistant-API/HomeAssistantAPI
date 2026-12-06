@@ -1,8 +1,17 @@
 {
   "version": 1,
-  "minor_version": 2,
+  "minor_version": 3,
   "key": "repairs.issue_registry",
   "data": {
-    "issues": []
+    "issues": [
+      {
+        "config_entry_id": null,
+        "created": "2026-12-05T16:39:07.375831+00:00",
+        "dismissed_version": null,
+        "domain": "http",
+        "is_persistent": false,
+        "issue_id": "deprecated_yaml"
+      }
+    ]
   }
 }

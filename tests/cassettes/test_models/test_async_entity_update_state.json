@@ -1,5 +1,4 @@
 {
-  "nimax_version": "1.0.0",
   "http_interactions": [
     {
       "request": {
@@ -30,13 +29,10 @@
             "SAMEORIGIN"
           ],
           "Content-Length": [
-            "34"
-          ],
-          "Content-Encoding": [
-            "deflate"
+            "26"
           ],
           "Date": [
-            "Tue, 21 Apr 2026 02:58:33 GMT"
+            "Sat, 05 Dec 2026 16:40:14 GMT"
           ]
         },
         "body": {
@@ -44,8 +40,7 @@
         },
         "protocol": null,
         "url": "http://localhost:8123/api/"
-      },
-      "recorded_at": "2026-04-21T02:58:33.086933+00:00"
+      }
     },
     {
       "request": {
@@ -79,16 +74,15 @@
             "338"
           ],
           "Date": [
-            "Tue, 21 Apr 2026 02:58:33 GMT"
+            "Sat, 05 Dec 2026 16:40:14 GMT"
           ]
         },
         "body": {
-          "string": "{\"entity_id\":\"sun.red_sun\",\"state\":\"In the palm of your hand.\",\"attributes\":{},\"last_changed\":\"2026-04-21T02:58:33.077073+00:00\",\"last_reported\":\"2026-04-21T02:58:33.077073+00:00\",\"last_updated\":\"2026-04-21T02:58:33.077073+00:00\",\"context\":{\"id\":\"01KPPZK9ZN1BK4HTV059DQAWQC\",\"parent_id\":null,\"user_id\":\"e85fc7b7b8924dc9b024ce90ad23799e\"}}"
+          "string": "{\"entity_id\":\"sun.red_sun\",\"state\":\"In the palm of your hand.\",\"attributes\":{},\"last_changed\":\"2026-12-05T16:40:14.262077+00:00\",\"last_reported\":\"2026-12-05T16:40:14.262077+00:00\",\"last_updated\":\"2026-12-05T16:40:14.262077+00:00\",\"context\":{\"id\":\"01M93H7QNPWMR0542C02ZV1EE6\",\"parent_id\":null,\"user_id\":\"e85fc7b7b8924dc9b024ce90ad23799e\"}}"
         },
         "protocol": null,
         "url": "http://localhost:8123/api/states/sun.red_sun"
-      },
-      "recorded_at": "2026-04-21T02:58:33.088429+00:00"
+      }
     },
     {
       "request": {
@@ -103,11 +97,11 @@
           "message": "OK"
         },
         "headers": {
-          "Content-Type": [
-            "application/json"
-          ],
           "Location": [
             "/api/states/sun.red_sun"
+          ],
+          "Content-Type": [
+            "application/json"
           ],
           "Referrer-Policy": [
             "no-referrer"
@@ -122,22 +116,18 @@
             "SAMEORIGIN"
           ],
           "Content-Length": [
-            "221"
-          ],
-          "Content-Encoding": [
-            "deflate"
+            "336"
           ],
           "Date": [
-            "Tue, 21 Apr 2026 02:58:33 GMT"
+            "Sat, 05 Dec 2026 16:40:14 GMT"
           ]
         },
         "body": {
-          "string": "{\"entity_id\":\"sun.red_sun\",\"state\":\"In the palm of my hand.\",\"attributes\":{},\"last_changed\":\"2026-04-21T02:58:33.089111+00:00\",\"last_reported\":\"2026-04-21T02:58:33.089111+00:00\",\"last_updated\":\"2026-04-21T02:58:33.089111+00:00\",\"context\":{\"id\":\"01KPPZKA0186FRXEWQVQ98VFM1\",\"parent_id\":null,\"user_id\":\"e85fc7b7b8924dc9b024ce90ad23799e\"}}"
+          "string": "{\"entity_id\":\"sun.red_sun\",\"state\":\"In the palm of my hand.\",\"attributes\":{},\"last_changed\":\"2026-12-05T16:40:14.271588+00:00\",\"last_reported\":\"2026-12-05T16:40:14.271588+00:00\",\"last_updated\":\"2026-12-05T16:40:14.271588+00:00\",\"context\":{\"id\":\"01M93H7QNZG2SG758G9QT4XZNR\",\"parent_id\":null,\"user_id\":\"e85fc7b7b8924dc9b024ce90ad23799e\"}}"
         },
         "protocol": null,
         "url": "http://localhost:8123/api/states/sun.red_sun"
-      },
-      "recorded_at": "2026-04-21T02:58:33.089976+00:00"
+      }
     }
   ],
   "websocket_sessions": []

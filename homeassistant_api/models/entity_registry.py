@@ -35,6 +35,14 @@ class EntityCategory(StrEnum):
     DIAGNOSTIC = "diagnostic"
 
 
+class NextNamePart(StrEnum):
+    """Next registry entry whose name is used to build the full entity name."""
+
+    AREA = "area"
+    DEVICE = "device"
+    PARENT_DEVICE = "parent_device"
+
+
 class EntityRegistryEntry(BaseModel):
     """An entity registry entry as returned by ``config/entity_registry/list``."""
 
@@ -47,13 +55,15 @@ class EntityRegistryEntry(BaseModel):
     disabled_by: EntityDisabledBy | None = None
     entity_category: EntityCategory | None = None
     entity_id: str
-    has_entity_name: bool
+    # No longer sent since Home Assistant 2026.11, only populated by older servers.
+    has_entity_name: bool | None = None
     hidden_by: EntityHiddenBy | None = None
     icon: str | None = None
     id: str
     labels: set[str] = Field(default_factory=set)
     modified_at: DatetimeIsoField
     name: str | None = None
+    next_name_part: NextNamePart | None = None
     options: dict[str, Any] = Field(default_factory=dict)
     original_name: str | None = None
     platform: str
@@ -64,7 +74,8 @@ class EntityRegistryEntry(BaseModel):
 class EntityRegistryEntryExtended(EntityRegistryEntry):
     """Extended entity registry entry as returned by ``config/entity_registry/get``."""
 
-    aliases: list[str] | tuple[None] = Field(default_factory=list)
+    # ``None`` represents the computed entity name.
+    aliases: list[str | None] = Field(default_factory=list)
     capabilities: dict[str, Any] | None = None
     device_class: str | None = None
     original_device_class: str | None = None
@@ -82,11 +93,11 @@ class EntityRegistryUpdateResult(BaseModel):
 class EntityRegistryUpdateParams(TypedDict):
     """Parameters used in ``config/entity_registry/update``."""
 
-    aliases: NotRequired[list[str]]
+    aliases: NotRequired[list[str | None]]
     area_id: NotRequired[str | None]
-    categories: NotRequired[dict[str, str]]
+    categories: NotRequired[dict[str, str | None]]
     device_class: NotRequired[str | None]
-    disabled_by: NotRequired[EntityHiddenBy | None]
+    disabled_by: NotRequired[EntityDisabledBy | None]
     entity_id: str
     hidden_by: NotRequired[EntityHiddenBy | None]
     icon: NotRequired[str | None]
@@ -95,4 +106,4 @@ class EntityRegistryUpdateParams(TypedDict):
     new_entity_id: NotRequired[str]
     # options and options_domain are inclusive, meaning only both or none of them have to be defined
     options_domain: NotRequired[str]
-    options: NotRequired[dict[str, Any]]
+    options: NotRequired[dict[str, Any] | None]
